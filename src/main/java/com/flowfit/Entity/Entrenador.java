@@ -1,0 +1,32 @@
+package com.exe.flowfit.Entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+
+@Entity
+@Table(name = "propietarios")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Entrenador {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false, unique = true, updatable = false)
+    private long idEntrenador;
+
+    // Nombre completo del propietario
+    @Column(name = "nombre del entrenador", nullable = false, length = 100)
+    private String nombre;
+    
+    // Teléfono de contacto del propietario
+    @Column(name = "telefono", nullable = false,  updatable = true, length = 15)
+    private String telefono;
+
+    // Correo electrónico del propietario
+    @Column(name = "email", nullable = false, unique = true, updatable = true, length = 255)
+    private String email;
+}
